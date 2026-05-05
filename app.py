@@ -2,7 +2,10 @@ import json, time, os, re, threading, feedparser, requests
 from datetime import datetime, timezone
 from flask import Flask, request, jsonify, send_from_directory
 
-app = Flask(__name__, static_folder="static")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+STATIC_DIR = os.path.join(BASE_DIR, "static")
+
+app = Flask(__name__, static_folder=STATIC_DIR)
 
 BOT_TOKEN  = os.environ.get("BOT_TOKEN", "8799610969:AAHf6s2a3SytPuHBNKIXGpkY2EvPwHGzGj8")
 ADMIN_PASS = os.environ.get("ADMIN_PASS", "admin123")
@@ -226,7 +229,7 @@ def test_tg():
 @app.route("/", defaults={"path": "index.html"})
 @app.route("/<path:path>")
 def serve(path):
-    return send_from_directory("static", path)
+    return send_from_directory(STATIC_DIR, path)
 
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
